@@ -3,17 +3,7 @@
 
 using namespace std;
 
-void printChild(Panggung* p) {
-    if (p->childHead == nullptr) {
-        cout << "    (belum ada penampilan)\n";
-    } else {
-        cout << "    (daftar penampilan belum diimplementasi)\n";
-    }
-}
-
-void hapusSemuaChild(Child*& head) {
-    head = nullptr;
-}
+// ==================== OPERASI PARENT ====================
 
 void initList(ListPanggung& L) {
     L.head = nullptr;
@@ -130,4 +120,125 @@ void freeList(ListPanggung& L) {
     }
     L.head = nullptr;
     L.tail = nullptr;
+}
+
+// ==================== OPERASI CHILD ====================
+
+Child* createChild(const string& namaArtis, const string& waktuTampil, int durasi) {
+    Child* c = new Child;
+    c->namaArtis = namaArtis;
+    c->waktuTampil = waktuTampil;
+    c->durasi = durasi;
+    c->next = nullptr;
+    return c;
+}
+
+Child* findChild(Panggung* p, const string& namaArtis) {
+    if (p == nullptr) return nullptr;
+
+    Child* cur = p->childHead;
+    while (cur != nullptr) {
+        if (cur->namaArtis == namaArtis) {
+            return cur;
+        }
+        cur = cur->next;
+    }
+    return nullptr;
+}
+
+bool insertChild(Panggung* p, Child* c) {
+    if (p == nullptr || c == nullptr) return false;
+
+    if (findChild(p, c->namaArtis) != nullptr) {
+        return false;
+    }
+
+    if (p->childHead == nullptr) {
+        p->childHead = c;
+    } else {
+        Child* cur = p->childHead;
+        while (cur->next != nullptr) {
+            cur = cur->next;
+        }
+        cur->next = c;
+    }
+    return true;
+}
+
+bool deleteChild(Panggung* p, const string& namaArtis) {
+    if (p == nullptr || p->childHead == nullptr) {
+        return false;
+    }
+
+    Child* prev = nullptr;
+    Child* cur = p->childHead;
+
+    while (cur != nullptr && cur->namaArtis != namaArtis) {
+        prev = cur;
+        cur = cur->next;
+    }
+
+    if (cur == nullptr) {
+        return false;
+    }
+
+    if (cur == p->childHead) {
+        p->childHead = cur->next;
+    } else {
+        prev->next = cur->next;
+    }
+
+    delete cur;
+    return true;
+}
+
+void printChild(Panggung* p) {
+    if (p == nullptr || p->childHead == nullptr) {
+        cout << "    (belum ada penampilan)\n";
+        return;
+    }
+
+    int no = 1;
+    for (Child* cur = p->childHead; cur != nullptr; cur = cur->next) {
+        cout << "    " << no++ << ". " << cur->namaArtis
+             << " | Pukul: " << cur->waktuTampil
+             << " | Durasi: " << cur->durasi << " menit\n";
+    }
+}
+
+void hapusSemuaChild(Child*& head) {
+    Child* cur = head;
+    while (cur != nullptr) {
+        Child* next = cur->next;
+        delete cur;
+        cur = next;
+    }
+    head = nullptr;
+}
+
+// ==================== FITUR TAMBAHAN ====================
+
+int hitungTotalDurasi(Panggung* p) {
+    if (p == nullptr) return 0;
+
+    int total = 0;
+    for (Child* cur = p->childHead; cur != nullptr; cur = cur->next) {
+        total += cur->durasi;
+    }
+    return total;
+}
+
+void cariArtisGlobal(const ListPanggung& L, const string& namaArtis) {
+    bool ketemu = false;
+    for (Panggung* p = L.head; p != nullptr; p = p->next) {
+        Child* c = findChild(p, namaArtis);
+        if (c != nullptr) {
+            cout << "- Ditemukan di panggung [" << p->kode << "] " << p->nama
+                 << " pukul " << c->waktuTampil << " (" << c->durasi << " menit)\n";
+            ketemu = true;
+        }
+    }
+    if (!ketemu) {
+        cout << "Artis \"" << namaArtis << "\" tidak ditemukan di panggung manapun.\n";
+    }
 }
