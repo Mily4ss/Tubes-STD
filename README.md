@@ -8,7 +8,7 @@ Tugas Besar mata kuliah **Struktur Data** (C++): aplikasi CLI untuk mengelola li
 - [x] Tampilkan daftar panggung
 - [x] Cari panggung berdasarkan kode
 - [x] Hapus panggung beserta penampilannya
-- [ ] Kelola penampilan / child list — *sedang dikerjakan*
+- [x] Kelola penampilan / child list — *sedang dikerjakan*
 
 ## Struktur Proyek
 
