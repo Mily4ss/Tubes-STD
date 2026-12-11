@@ -11,6 +11,14 @@ int main() {
     string kode, nama, lokasi, namaArtis, waktuTampil;
     int kapasitas, durasi;
 
+    cout << "===============================================\n";
+    cout << "   APLIKASI MUSIC FESTIVAL LINEUP MANAGEMENT   \n";
+    cout << "===============================================\n";
+    cout << "Dibuat oleh:\n";
+    cout << "1. Muhammad Ilyas Syarief - 103032500159\n";
+    cout << "2. Muhammad Syahdat Panca Utama - 103032500047\n";
+    cout << "===============================================\n";
+
     do {
         cout << "\n===== MUSIC FESTIVAL LINEUP =====\n";
         cout << "1.  Tambah panggung\n";
